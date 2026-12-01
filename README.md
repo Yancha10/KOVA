@@ -48,6 +48,19 @@ El programa original no se modifica. Las marcas más recientes calibran las dosi
 - API `/api/analyze`: acceso autenticado, comprobación de origen y llamada opcional a Gemini; no persiste claves.
 - El manifiesto permite abrir el sitio como aplicación independiente cuando el navegador lo soporte. No se promete apertura completa sin red; los cambios de una sesión ya abierta se conservan localmente.
 
+## Arranque local
+
+Necesitas Node 24 y pnpm 11.25.0. Desde la raíz del repositorio, instala las dependencias respetando el lockfile y arranca el servidor de desarrollo:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run dev
+```
+
+Abre http://localhost:5173 (si el puerto está ocupado, usa la URL que indique la terminal). Para detener el servidor, pulsa `Ctrl+C`. El núcleo no requiere claves de API ni configurar un archivo `.env`.
+
+Para probar la versión abierta de `web/`, ejecuta `pnpm run build:pages` y después `pnpm run preview:pages`; se abre en http://localhost:4173 y guarda los datos en el navegador. Consulta [la guía de GitHub Pages](docs/GITHUB_PAGES.md) para más detalles.
+
 ## Desarrollo
 
 Requiere Node 24 y pnpm. El proyecto conserva los helpers de Sites para mantener su integración de identidad, almacenamiento y despliegue.
