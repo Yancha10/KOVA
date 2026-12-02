@@ -64,6 +64,17 @@ La base de datos se genera con `pnpm run db:generate`. Las migraciones se aplica
 
 En un alojamiento externo habrá que sustituir los helpers de identidad de Sites por autenticación verificada y conectar la base de datos. GitHub puede alojar el código; GitHub Pages por sí solo no ejecuta este backend ni sincroniza datos.
 
+## Ejecutar las pruebas automatizadas
+
+Desde la raíz del repositorio, con Node.js 24 y pnpm, instala las dependencias y ejecuta la suite:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm test
+```
+
+`pnpm test` ejecuta los archivos de prueba indicados en `package.json` con el ejecutor integrado de Node.js. Puedes ejecutarlo con el servidor de desarrollo apagado.
+
 ## Comprobaciones realizadas
 
 - TypeScript sin emisión.
